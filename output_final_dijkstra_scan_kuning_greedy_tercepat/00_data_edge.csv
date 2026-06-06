@@ -1,9 +1,0 @@
-﻿algoritma,step,length_meter,length_km,nama_jalan
-Dijkstra,1,527.75,0.5277,Tidak diketahui | Jalan R.E. Martadinata
-Dijkstra,2,515.65,0.5156,Jalan R.E. Martadinata | Jalan Pendidikan
-Dijkstra,3,462.45,0.4625,Jalan Pendidikan
-Dijkstra,4,158.53,0.1585,Jalan Pendidikan | Tidak diketahui
-Greedy,1,527.75,0.5277,Tidak diketahui | Jalan R.E. Martadinata
-Greedy,2,515.65,0.5156,Jalan R.E. Martadinata | Jalan Pendidikan
-Greedy,3,462.45,0.4625,Jalan Pendidikan
-Greedy,4,158.53,0.1585,Jalan Pendidikan | Tidak diketahui
