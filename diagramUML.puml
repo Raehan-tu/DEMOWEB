@@ -1,0 +1,126 @@
+@startuml
+skinparam linetype ortho
+skinparam classAttributeIconSize 0
+
+' ======================
+' CLASS UTAMA
+' ======================
+
+abstract class User {
+  - id : int
+  - nama : string
+  - email : string
+  - password : string
+  + login() : void
+  + role() : string
+  + logout() : void
+  + register() : void
+  + dashboard() : void
+}
+
+class Admin {
+  + kelolaProduk() : void
+  + lihatPesanan() : void
+  + dashboard() : void
+  + balasKomentar() : void
+  + lihatTotalPendapatan() : void
+  + lihatRiwayatPesanan() : void
+}
+
+class Customer {
+  + lihatProduk() : void
+  + masukkanKeranjang() : void
+  + tambahJumlah() : void
+  + kurangiJumlah() : void
+  + dashboard() : void
+}
+
+User <|-- Admin
+User <|-- Customer
+
+' ======================
+' PRODUK
+' ======================
+
+class Produk {
+  - idProduk : int
+  - namaProduk : string
+  - harga : decimal
+  - stok : int
+  - ukuran : string
+  + tampilProduk() : void
+}
+
+Admin "1" -- "0..*" Produk
+
+' ======================
+' KERANJANG
+' ======================
+
+class Keranjang {
+  - idKeranjang : int
+  - totalHarga : decimal
+  - totalDiskon : decimal
+  - totalAkhir : decimal
+  + checkout() : void
+  + hapusProduk() : void
+  + jumlahPembelian() : void
+  + inputKupon() : void
+  + tujuanPengiriman() : void
+}
+
+Customer "1" *-- "1" Keranjang
+Keranjang "1" o-- "0..*" Produk
+
+' ======================
+' CHECKOUT
+' ======================
+
+class Checkout {
+  - idCheckout : int
+  - tanggal : date
+  - total : decimal
+  + metodePembayaran() : void
+}
+
+Keranjang "1" *-- "0..*" Checkout
+Checkout "0..*" -- "0..*" Produk
+
+' ======================
+' KUPON
+' ======================
+
+class Kupon {
+  - kodeKupon : string
+  + hitungPotongan() : decimal
+}
+
+class KuponDiskon {
+  - persen : int
+  + hitungPotongan() : decimal
+}
+
+class KuponGratisOngkir {
+  + hitungPotongan() : decimal
+}
+
+Kupon <|-- KuponDiskon
+Kupon <|-- KuponGratisOngkir
+
+Keranjang "0..*" o-- "1" Kupon
+
+' ======================
+' KONTAK
+' ======================
+
+class Kontak {
+  - nama : string
+  - email : string
+  - pesan : string
+  + kirimPesan() : void
+  + balasPesan() : void
+}
+
+Customer "1" o-- "0..*" Kontak
+
+@enduml

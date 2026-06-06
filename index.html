@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quality Distro | OOP Web App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="java.js"></script>
+</head>
+<body>
+
+    <!-- Toast Container for Custom Alerts -->
+    <div id="toast-container"></div>
+
+    <!-- Modal Pemilihan Ukuran -->
+    <div id="size-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="modal-product-name" style="color: var(--primary-color); margin-bottom: 5px;">Nama Produk</h3>
+            <p style="font-size: 0.9rem; color: #666; margin-bottom: 15px;">Pilih ukuran yang sesuai sebelum menambahkan ke keranjang:</p>
+            <div id="size-options-container" class="size-options">
+                <!-- Size buttons generated dynamically by JS -->
+            </div>
+            <div style="margin-top: 25px; display: flex; gap: 10px; justify-content: flex-end;">
+                <button class="btn-action btn-small" style="background: #e0e0e0; color: #333;" onclick="app.closeSizeModal()">Batal</button>
+                <button class="btn-action btn-small" onclick="app.confirmAddToCart()">Tambahkan <i class="fas fa-cart-plus" style="margin-left: 5px;"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header>
+        <nav class="navbar">
+            <a href="#" class="nav-logo" onclick="app.navigate('home')">
+                <img src="assets/quality-hero-section.png" alt="Logo" onerror="this.src='https://placehold.co/100x48/2b2b2b/fefefe?text=QD'">
+                <h2 class="logo-text">Quality Distro</h2>
+            </a>
+            <ul class="nav-menu">
+                <button id="menu-close-button" class="fas fa-times"></button>
+                <li class="nav-item"><a class="nav-link" onclick="app.navigate('home')">Home</a></li>
+                <li class="nav-item"><a class="nav-link" onclick="app.navigate('products')">Produk</a></li>
+                <li class="nav-item"><a class="nav-link" onclick="app.navigate('about')">Tentang</a></li>
+                <li class="nav-item nav-contact"><a class="nav-link" onclick="app.navigate('contact')">Kontak</a></li>
+                <li class="nav-item nav-customer"><a class="nav-link" onclick="app.navigate('cart')">Keranjang <span id="cart-count"></span></a></li>
+                <li class="nav-item nav-admin" style="display:none;"><a class="nav-link" onclick="app.navigate('admin')">Dashboard</a></li>
+                
+                <li class="nav-item" id="nav-login-btn"><a class="nav-link" onclick="app.navigate('login')">Login</a></li>
+                <li class="nav-item" id="nav-logout-btn" style="display:none;"><a class="nav-link" onclick="app.logout()">Logout</a></li>
+                
+                <div id="nav-user-info"></div>
+            </ul>
+            <button id="menu-open-button" class="fas fa-bars"></button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="spa-section active-section hero-section">
+            <div class="section-content">
+                <div class="hero-details">
+                    <h2 class="title">Selamat Datang di Quality Distro</h2>
+                    <h3 class="subtitle">Temukan koleksi pakaian berkualitas dengan harga terjangkau</h3>
+                    <p class="description">Quality Distro menyediakan berbagai macam produk fashion untuk pria. 
+                    Kami berkomitmen untuk memberikan produk berkualitas dengan harga yang bersaing, serta pelayanan terbaik untuk pelanggan kami.</p>
+                    <div class="buttons">
+                        <a onclick="app.navigate('products')" class="button order-now">Pesan Sekarang</a>
+                        <a onclick="app.navigate('contact')" class="button contact-us">Hubungi Kami</a>
+                    </div>
+                </div>
+                <div class="hero-image-wrapper">
+                    <img src="assets/quality-hero-section.png" alt="Hero" class="hero-image" onerror="this.src='https://placehold.co/550x500/2b2b2b/fefefe?text=Quality+Distro'">
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="spa-section about-section">
+            <div class="section-content">
+                <div class="about-image-wrapper">
+                    <img src="assets/about-image.jpg.jpeg" alt="About" class="about-image" onerror="this.src='https://placehold.co/400x400/a8a8a8/fefefe?text=Tentang+Kami'">
+                </div>
+                <div class="about-details">
+                    <h2 class="section-title">Tentang Kami</h2>
+                    <p class="text">Quality Distro adalah toko pakaian yang didirikan dengan tujuan memberikan produk berkualitas tinggi dengan harga terjangkau. Kami percaya bahwa setiap orang berhak untuk tampil stylish tanpa harus menguras dompet. Dengan berbagai pilihan produk fashion untuk pria, kami berkomitmen untuk memberikan pengalaman belanja yang menyenangkan dan memuaskan bagi pelanggan kami.</p>
+                    <div class="social-link-list">
+                        <a href="#" class="social-link"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products" class="spa-section menu-section">
+            <div class="section-content">
+                <h2 class="section-title" style="color:var(--primary-color)">Produk Kami</h2>
+                <div class="menu-list" id="product-list-container">
+                    <!-- Products will be generated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="spa-section about-section">
+            <div class="section-content">
+                <div style="width: 100%;">
+                    <h2 class="section-title" style="padding-top:0;">Hubungi Kami</h2>
+                    <div class="form-container" style="margin-bottom: 40px;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 20px;">Kirim Pesan Baru</h3>
+                        <form id="contact-form" onsubmit="app.handleContact(event)">
+                            <div class="form-group">
+                                <label for="contact-name">Nama Lengkap</label>
+                                <input type="text" id="contact-name" required placeholder="Masukkan nama Anda">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email">Email</label>
+                                <input type="email" id="contact-email" required placeholder="Masukkan email Anda">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-message">Pesan / Pertanyaan</label>
+                                <textarea id="contact-message" required placeholder="Tulis pesan Anda di sini..."></textarea>
+                            </div>
+                            <button type="submit" class="btn-action" style="width: 100%;">Kirim Pesan</button>
+                        </form>
+                    </div>
+
+                    <!-- Riwayat Pesan Customer (Ditampilkan jika login) -->
+                    <div id="customer-message-history" class="form-container" style="display: none; padding-top: 20px; border-top: 5px solid var(--secondary-color);">
+                        <h3 style="color: var(--primary-color); margin-bottom: 20px;"><i class="fas fa-comments"></i> Riwayat Pesan Anda</h3>
+                        <div id="customer-messages-container" style="display:flex; flex-direction:column; gap:20px;">
+                            <!-- Percakapan akan diisi via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Section -->
+        <section id="login" class="spa-section about-section">
+            <div class="section-content">
+                <div style="width: 100%;">
+                    <h2 class="section-title" style="padding-top:0;">Login Akun</h2>
+                    <div class="form-container">
+                        <p style="text-align: center; margin-bottom: 20px; font-size: 0.9em; color: #666; background: #f4f4f4; padding: 15px; border-radius: 8px;">
+                            <strong>Demo Akun:</strong><br><br>
+                            Customer <i class="fas fa-arrow-right"></i> Email: <b>user@distro.com</b> | Pass: <b>user</b><br>
+                            Admin <i class="fas fa-arrow-right"></i> Email: <b>admin@distro.com</b> | Pass: <b>admin</b>
+                        </p>
+                        <form id="login-form" onsubmit="app.handleLogin(event)">
+                            <div class="form-group">
+                                <label for="login-email">Email</label>
+                                <input type="email" id="login-email" required placeholder="Contoh: user@distro.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="login-password">Password</label>
+                                <input type="password" id="login-password" required placeholder="Masukkan password">
+                            </div>
+                            <button type="submit" class="btn-action" style="width: 100%;">Masuk</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cart Section (Customer) -->
+        <section id="cart" class="spa-section menu-section">
+            <div class="section-content">
+                <h2 class="section-title" style="color:var(--primary-color)">Keranjang Belanja</h2>
+                <div class="cart-container">
+                    <div id="empty-cart-msg">Keranjang Anda masih kosong. Yuk belanja!</div>
+                    <div id="cart-content" style="display: none;">
+                        <table class="cart-table">
+                            <thead>
+                                <tr>
+                                    <th>Produk</th>
+                                    <th>Harga</th>
+                                    <th>Jumlah</th>
+                                    <th>Subtotal</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cart-table-body">
+                                <!-- Cart items generated by JS -->
+                            </tbody>
+                        </table>
+                        
+                        <div class="cart-details-grid">
+                            <!-- Opsi Pengiriman dan Kupon -->
+                            <div class="cart-options">
+                                <div class="form-group">
+                                    <label for="shipping-dest">Tujuan Pengiriman:</label>
+                                    <select id="shipping-dest" onchange="app.setOngkir(this.value)">
+                                        <option value="0">Pilih Tujuan Pengiriman...</option>
+                                        <option value="15000">Pulau Jawa (Rp 15.000)</option>
+                                        <option value="30000">Luar Pulau Jawa (Rp 30.000)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="coupon-code">Kupon Diskon:</label>
+                                    <p style="font-size: 0.8rem; color: #888; margin-bottom: 5px;">Coba: <b>PROMO20</b> (Diskon 20%) atau <b>BEBASONGKIR</b></p>
+                                    <div style="display: flex; gap: 10px;">
+                                        <input type="text" id="coupon-code" placeholder="Masukkan kode kupon">
+                                        <button class="btn-action btn-small" onclick="app.applyKupon()" style="border-radius: 8px;">Gunakan</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Rincian Biaya -->
+                            <div class="cart-summary-breakdown">
+                                <p>Subtotal Produk: <span id="cart-subtotal">Rp 0</span></p>
+                                <p>Ongkos Kirim: <span id="cart-ongkir">Rp 0</span></p>
+                                <p style="color: var(--secondary-color);">Diskon: <span id="cart-diskon">- Rp 0</span></p>
+                                <h3>Total Pembayaran: <span id="cart-total-akhir" style="color: var(--secondary-color); font-size: 1.4rem;">Rp 0</span></h3>
+                            </div>
+                        </div>
+
+                        <!-- Fitur Metode Pembayaran -->
+                        <div class="checkout-actions">
+                            <div class="form-group" style="margin-bottom: 0; min-width: 250px;">
+                                <label for="payment-method">Metode Pembayaran:</label>
+                                <select id="payment-method">
+                                    <option value="Transfer Bank">Transfer Bank (BCA/Mandiri/BNI)</option>
+                                    <option value="E-Wallet">E-Wallet (GoPay/OVO/Dana)</option>
+                                    <option value="COD">Cash on Delivery (COD)</option>
+                                </select>
+                            </div>
+                            <button onclick="app.processCheckout()" class="btn-action" style="padding: 12px 30px; font-size: 1.1rem;">Proses Checkout <i class="fas fa-check-circle" style="margin-left: 5px;"></i></button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard Section -->
+        <section id="admin" class="spa-section menu-section">
+            <div class="section-content">
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <h2 class="section-title" style="color: #2b2b2b; border-bottom: 4px solid var(--secondary-color); display: inline-block; padding-bottom: 10px; padding-top: 20px;">PANEL ADMIN</h2>
+                </div>
+                
+                <div class="admin-dashboard">
+                    <!-- Widget Pendapatan -->
+                    <div class="revenue-widget">
+                        <div>
+                            <h3>Total Pendapatan (Penjualan)</h3>
+                            <h2 id="admin-total-revenue">Rp 0</h2>
+                        </div>
+                        <i class="fas fa-wallet"></i>
+                    </div>
+
+                    <div class="admin-card">
+                        <h3 style="margin-bottom: 20px; color: var(--primary-color); border-bottom: 2px solid #eee; padding-bottom: 10px;"><i class="fas fa-box" style="margin-right: 10px; color: var(--secondary-color);"></i> Kelola Stok Produk</h3>
+                        <div style="overflow-x: auto;">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nama Produk</th>
+                                        <th>Harga</th>
+                                        <th>Sisa Stok</th>
+                                        <th>Tambah Stok</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-product-list">
+                                    <!-- Admin products generated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="admin-card">
+                        <h3 style="margin-bottom: 20px; color: var(--primary-color); border-bottom: 2px solid #eee; padding-bottom: 10px;"><i class="fas fa-history" style="margin-right: 10px; color: var(--secondary-color);"></i> Riwayat Pesanan (Checkout)</h3>
+                        <div style="overflow-x: auto;">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID Checkout</th>
+                                        <th>Tanggal</th>
+                                        <th>Metode Pembayaran</th>
+                                        <th>Total Transaksi</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-checkout-history">
+                                    <tr><td colspan="6" style="text-align: center; color: #888;">Belum ada riwayat pesanan.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="admin-card">
+                        <h3 style="margin-bottom: 20px; color: var(--primary-color); border-bottom: 2px solid #eee; padding-bottom: 10px;"><i class="fas fa-comments" style="margin-right: 10px; color: var(--secondary-color);"></i> Pusat Pesan & Keluhan</h3>
+                        <div style="overflow-x: auto;">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 25%;">Info Pengirim</th>
+                                        <th style="width: 75%;">Percakapan</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-message-list">
+                                    <tr><td colspan="2" style="text-align: center; color: #888;">Belum ada pesan yang masuk.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        
+
+    </script>
+</body>
+</html>
